@@ -66,7 +66,7 @@
 
   <br><br>
 
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=fanomdev&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=FF69B4&line=F8BBD0&point=EF93C4&area=FF69B4" alt="GitHub activity graph">
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=fanomdev&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=FF69B4&line=F8BBD0&point=EF93C4&area=FF69B4" alt="GitHub activity graph">
 
   <br><br>
 
