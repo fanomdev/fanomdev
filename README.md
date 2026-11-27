@@ -31,7 +31,7 @@
     <tr>
       <td width="65%" valign="middle" align="left">
         <p>
-          Hey! I'm <strong>[FANOM]</strong> — a passionate developer who loves turning ideas
+          Hey! I'm <strong>fanom</strong> — a passionate developer who loves turning ideas
           into clean, playful, and meaningful digital experiences. 💻
         </p>
         <p>
@@ -62,11 +62,11 @@
   <!-- ===================== GitHub Streak + Activity Graph ===================== -->
   <h2 align="center">🔥 Streak & Activity</h2>
 
-  <img src="https://streak-stats.demolab.com/?user=[FANOM]&theme=pink&mode=weekly&hideBorder=true&curDay=#FF69B4&days=#F8BBD0&total=#EF93C4" alt="GitHub streak stats">
+  <img src="https://streak-stats.demolab.com/?user=fanomdev&theme=pink&mode=weekly&hideBorder=true&curDay=#FF69B4&days=#F8BBD0&total=#EF93C4" alt="GitHub streak stats">
 
   <br><br>
 
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=[FANOM]&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=FF69B4&line=F8BBD0&point=EF93C4&area=FF69B4" alt="GitHub activity graph">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=fanomdev&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=FF69B4&line=F8BBD0&point=EF93C4&area=FF69B4" alt="GitHub activity graph">
 
   <br><br>
 
@@ -87,11 +87,11 @@
   <!-- ===================== Connect With Me ===================== -->
   <h2 align="center">💬 Connect With Me</h2>
 
-  <a href="https://www.linkedin.com/in/[FANOM]/"><img src="https://img.shields.io/badge/LinkedIn-[FANOM]-FF69B4?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://x.com/[FANOMDEV]"><img src="https://img.shields.io/badge/X-[FANOMDEV]-FF69B4?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://www.instagram.com/[FANOMDEV]/"><img src="https://img.shields.io/badge/Instagram-[FANOMDEV]-FF69B4?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://www.tiktok.com/@[FANOMDEV]"><img src="https://img.shields.io/badge/TikTok-[FANOMDEV]-FF69B4?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
-  <a href="https://www.youtube.com/@[FANOMDEV]"><img src="https://img.shields.io/badge/YouTube-[FANOMDEV]-FF69B4?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="https://www.linkedin.com/in/fanom_r7/"><img src="https://img.shields.io/badge/LinkedIn-fanom_r7-FF69B4?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://x.com/fanom_r7"><img src="https://img.shields.io/badge/X-fanom_r7-FF69B4?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.instagram.com/fanom_r7/"><img src="https://img.shields.io/badge/Instagram-fanom_r7-FF69B4?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@fanom_r7"><img src="https://img.shields.io/badge/TikTok-fanom_r7-FF69B4?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
+  <a href="https://www.youtube.com/@fanom_r7"><img src="https://img.shields.io/badge/YouTube-fanom_r7-FF69B4?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
   <a href="mailto:[EMAIL]"><img src="https://img.shields.io/badge/Email-[EMAIL]-FF69B4?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 
   <br><br>
