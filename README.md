@@ -14,8 +14,8 @@
   <br>
 
   <!-- ===================== Pink GitHub Badges ===================== -->
-  <a href="https://github.com/[FANOM]?tab=followers"><img src="https://img.shields.io/github/followers/[FANOM]?style=for-the-badge&logo=github&logoColor=white&label=Followers&color=FF69B4" alt="GitHub followers"></a>
-  <a href="https://github.com/[FANOM]?tab=repositories"><img src="https://img.shields.io/github/stars/[FANOM]?style=for-the-badge&logo=github&logoColor=white&label=Stars&color=FF69B4" alt="GitHub stars"></a>
+  <a href="https://github.com/fanomdev?tab=followers"><img src="https://img.shields.io/github/followers/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Followers&color=FF69B4" alt="GitHub followers"></a>
+  <a href="https://github.com/fanomdev?tab=repositories"><img src="https://img.shields.io/github/stars/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Stars&color=FF69B4" alt="GitHub stars"></a>
   <img src="https://img.shields.io/badge/Profile-Views-FF69B4?style=for-the-badge&logo=eye&logoColor=white" alt="Profile views">
 
   <br><br>
@@ -41,7 +41,7 @@
         </p>
       </td>
       <td width="35%" valign="middle" align="center">
-        <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/about-me.png" alt="fanom" width="200" style="border-radius: 50%;">
+        <img src="https://github.com/fanomdev.png?size=400" alt="fanom" width="200" style="border-radius: 50%;">
       </td>
     </tr>
   </table>
@@ -88,7 +88,7 @@
   <a href="https://www.instagram.com/fanom_r7/"><img src="https://img.shields.io/badge/Instagram-fanom_r7-FF69B4?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="https://www.tiktok.com/@fanom_r7"><img src="https://img.shields.io/badge/TikTok-fanom_r7-FF69B4?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
   <a href="https://www.youtube.com/@fanom_r7"><img src="https://img.shields.io/badge/YouTube-fanom_r7-FF69B4?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="mailto:[EMAIL]"><img src="https://img.shields.io/badge/Email-[EMAIL]-FF69B4?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="mailto:fanomdev@gmail.com"><img src="https://img.shields.io/badge/Email-fanomdev@gmail.com-FF69B4?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 
   <br><br>
 
