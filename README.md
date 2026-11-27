@@ -6,17 +6,17 @@
   <br><br>
 
   <!-- ===================== Centered Title ===================== -->
-  <h1 align="center">Hey there, I'm <span style="color:#FF69B4">fanom</span> 👋</h1>
+  <h1 align="center">Hey there, I'm <span style="color:#A855F7">fanom</span> 👋</h1>
 
   <!-- ===================== Animated Typing Text ===================== -->
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3200&pause=1200&color=FF69B4&center=true&vCenter=true&width=680&lines=Full-stack+developer+%F0%9F%9A%80;Building+things+for+the+web+%F0%9F%8C%90;Coffee-driven+and+curious+%E2%98%95;Let%27s+make+something+great+%E2%9C%A8" alt="Typing animation">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3200&pause=1200&color=A855F7&center=true&vCenter=true&width=680&lines=Full-stack+developer+%F0%9F%9A%80;Building+things+for+the+web+%F0%9F%8C%90;Coffee-driven+and+curious+%E2%98%95;Let%27s+make+something+great+%E2%9C%A8" alt="Typing animation">
 
   <br>
 
-  <!-- ===================== Pink GitHub Badges ===================== -->
-  <a href="https://github.com/fanomdev?tab=followers"><img src="https://img.shields.io/github/followers/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Followers&color=FF69B4" alt="GitHub followers"></a>
-  <a href="https://github.com/fanomdev?tab=repositories"><img src="https://img.shields.io/github/stars/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Stars&color=FF69B4" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Profile-Views-FF69B4?style=for-the-badge&logo=eye&logoColor=white" alt="Profile views">
+  <!-- ===================== Purple GitHub Badges ===================== -->
+  <a href="https://github.com/fanomdev?tab=followers"><img src="https://img.shields.io/github/followers/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Followers&color=A855F7" alt="GitHub followers"></a>
+  <a href="https://github.com/fanomdev?tab=repositories"><img src="https://img.shields.io/github/stars/fanomdev?style=for-the-badge&logo=github&logoColor=white&label=Stars&color=A855F7" alt="GitHub stars"></a>
+  <img src="https://img.shields.io/badge/Profile-Views-A855F7?style=for-the-badge&logo=eye&logoColor=white" alt="Profile views">
 
   <br><br>
 
@@ -58,11 +58,11 @@
   <!-- ===================== GitHub Streak + Activity Graph ===================== -->
   <h2 align="center">🔥 Streak & Activity</h2>
 
-  <img src="https://streak-stats.demolab.com/?user=fanomdev&theme=pink&mode=weekly&hideBorder=true&curDay=#FF69B4&days=#F8BBD0&total=#EF93C4" alt="GitHub streak stats">
+  <img src="https://streak-stats.demolab.com/?user=fanomdev&theme=purple&mode=weekly&hideBorder=true&curDay=%23A855F7&days=%23D8B4FE&total=%239333EA" alt="GitHub streak stats">
 
   <br><br>
 
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=fanomdev&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=FF69B4&line=F8BBD0&point=EF93C4&area=FF69B4" alt="GitHub activity graph">
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=fanomdev&theme=github-compact&hide_border=true&bg_color=1F1F1F&color=A855F7&line=D8B4FE&point=9333EA&area=A855F7" alt="GitHub activity graph">
 
   <br><br>
 
@@ -83,16 +83,16 @@
   <!-- ===================== Connect With Me ===================== -->
   <h2 align="center">💬 Connect With Me</h2>
 
-  <a href="https://www.linkedin.com/in/fanom_r7/"><img src="https://img.shields.io/badge/LinkedIn-fanom_r7-FF69B4?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://x.com/fanom_r7"><img src="https://img.shields.io/badge/X-fanom_r7-FF69B4?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://www.instagram.com/fanom_r7/"><img src="https://img.shields.io/badge/Instagram-fanom_r7-FF69B4?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://www.tiktok.com/@fanom_r7"><img src="https://img.shields.io/badge/TikTok-fanom_r7-FF69B4?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
-  <a href="https://www.youtube.com/@fanom_r7"><img src="https://img.shields.io/badge/YouTube-fanom_r7-FF69B4?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="mailto:fanomdev@gmail.com"><img src="https://img.shields.io/badge/Email-fanomdev@gmail.com-FF69B4?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://www.linkedin.com/in/fanom_r7/"><img src="https://img.shields.io/badge/LinkedIn-fanom_r7-A855F7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://x.com/fanom_r7"><img src="https://img.shields.io/badge/X-fanom_r7-A855F7?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.instagram.com/fanom_r7/"><img src="https://img.shields.io/badge/Instagram-fanom_r7-A855F7?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@fanom_r7"><img src="https://img.shields.io/badge/TikTok-fanom_r7-A855F7?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
+  <a href="https://www.youtube.com/@fanom_r7"><img src="https://img.shields.io/badge/YouTube-fanom_r7-A855F7?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="mailto:fanomdev@gmail.com"><img src="https://img.shields.io/badge/Email-fanomdev@gmail.com-A855F7?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 
   <br><br>
 
 </div>
 
-<!-- ===================== Pink Capsule Render Waving Footer ===================== -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF69B4,100:F8BBD0&height=140&section=footer&text=Thanks%20for%20stopping%20by%20%E2%9C%A8&fontColor=ffffff&fontSize=28&animation=fadeIn&fontAlignY=45" alt="Waving footer" width="100%">
+<!-- ===================== Purple Capsule Render Waving Footer ===================== -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:A855F7,100:D8B4FE&height=140&section=footer&text=Thanks%20for%20stopping%20by%20%E2%9C%A8&fontColor=ffffff&fontSize=28&animation=fadeIn&fontAlignY=45" alt="Waving footer" width="100%">
