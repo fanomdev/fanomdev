@@ -4,13 +4,13 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-light.svg">
-    <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-light.svg" alt="[YOUR_NAME] — banner" width="100%">
+    <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-light.svg" alt="fanom — banner" width="100%">
   </picture>
 
   <br><br>
 
   <!-- ===================== Centered Title ===================== -->
-  <h1 align="center">Hey there, I'm <span style="color:#FF69B4">[YOUR_NAME]</span> 👋</h1>
+  <h1 align="center">Hey there, I'm <span style="color:#FF69B4">fanom</span> 👋</h1>
 
   <!-- ===================== Animated Typing Text ===================== -->
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3200&pause=1200&color=FF69B4&center=true&vCenter=true&width=680&lines=Full-stack+developer+%F0%9F%9A%80;Building+things+for+the+web+%F0%9F%8C%90;Coffee-driven+and+curious+%E2%98%95;Let%27s+make+something+great+%E2%9C%A8" alt="Typing animation">
@@ -45,7 +45,7 @@
         </p>
       </td>
       <td width="35%" valign="middle" align="center">
-        <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/about-me.png" alt="[YOUR_NAME]" width="200" style="border-radius: 50%;">
+        <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/about-me.png" alt="fanom" width="200" style="border-radius: 50%;">
       </td>
     </tr>
   </table>
