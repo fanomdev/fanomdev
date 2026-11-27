@@ -36,7 +36,7 @@
           sketching, or chasing the perfect cup of coffee. ☕
         </p>
         <p>
-          Currently building <strong>[PROJECT_NAME]</strong> and open to collaborating on
+          Currently building <strong>Mario Kart 64 port for PC/Mobile</strong> and open to collaborating on
           exciting projects. Let's connect! ✨
         </p>
       </td>
