@@ -1,11 +1,7 @@
 <div align="center">
 
-  <!-- ===================== Responsive Light/Dark Banner ===================== -->
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-light.svg">
-    <img src="https://raw.githubusercontent.com/[FANOM]/[FANOMDEV]/main/assets/banner-light.svg" alt="fanom — banner" width="100%">
-  </picture>
+  <!-- ===================== Banner ===================== -->
+  <img src="https://raw.githubusercontent.com/fanomdev/fanomdev/main/assets/banner.gif" alt="fanom — banner" width="100%">
 
   <br><br>
 
