@@ -83,7 +83,7 @@
   <!-- ===================== Connect With Me ===================== -->
   <h2 align="center">💬 Connect With Me</h2>
 
-  <a href="https://www.linkedin.com/in/fanom_r7/"><img src="https://img.shields.io/badge/LinkedIn-fanom_r7-A855F7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/fanom-r7-0ba76b452/"><img src="https://img.shields.io/badge/LinkedIn-fanom_r7-A855F7?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://x.com/fanom_r7"><img src="https://img.shields.io/badge/X-fanom_r7-A855F7?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
   <a href="https://www.instagram.com/fanom_r7/"><img src="https://img.shields.io/badge/Instagram-fanom_r7-A855F7?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
   <a href="https://www.tiktok.com/@fanom_r7"><img src="https://img.shields.io/badge/TikTok-fanom_r7-A855F7?style=for-the-badge&logo=tiktok&logoColor=white" alt="TikTok"></a>
