@@ -92,6 +92,21 @@
 
   <br><br>
 
+
+
+<p align="center">
+  <img src="docs/logo.svg" alt="fanom logo" width="72">
+</p>
+
+<h2 align="center" id="use-cases">What I build</h2>
+
+- **See what I build** — Project links, tech stack and activity are collected on one profile page.
+- **Jump to the source** — Every project listed here links to its repository for code, issues and releases.
+- **Follow along** — Watch new repositories, stars and contribution activity from the badges below.
+- **Get in touch** — Use the profile links to collaborate or just say hello.
+
+---
+
 </div>
 
 <!-- ===================== Purple Capsule Render Waving Footer ===================== -->
