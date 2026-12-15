@@ -60,33 +60,37 @@
   <img src="profile/cards/project-4-light.svg" alt="sm64-port-cross-platform" width="100%">
 </picture></td></tr></table>
 
-<table width="100%"><tr><td width="23%"><a href="https://www.linkedin.com/in/fanom-r7-0ba76b452/" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td width="49%"><a href="https://www.linkedin.com/in/fanom-r7-0ba76b452/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
   <img src="profile/cards/link-1-light.svg" alt="LinkedIn link" width="100%">
-</picture></a></td><td width="2%"></td><td width="23%"><a href="https://x.com/fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="49%"><a href="https://x.com/fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
   <img src="profile/cards/link-2-light.svg" alt="X link" width="100%">
-</picture></a></td><td width="2%"></td><td width="23%"><a href="https://www.instagram.com/fanom_r7/" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td></tr></table>
+
+<table width="100%"><tr><td width="49%"><a href="https://www.instagram.com/fanom_r7/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
   <img src="profile/cards/link-3-light.svg" alt="Instagram link" width="100%">
-</picture></a></td><td width="2%"></td><td width="23%"><a href="https://www.tiktok.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="49%"><a href="https://www.tiktok.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
   <img src="profile/cards/link-4-light.svg" alt="TikTok link" width="100%">
 </picture></a></td></tr></table>
 
-<table width="100%"><tr><td width="23%"><a href="https://www.youtube.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td width="49%"><a href="https://www.youtube.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-5-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-5-light.svg">
   <img src="profile/cards/link-5-light.svg" alt="YouTube link" width="100%">
-</picture></a></td><td width="2%"></td><td width="23%"><a href="mailto:fanomdev@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="49%"><a href="mailto:fanomdev@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-6-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-6-light.svg">
   <img src="profile/cards/link-6-light.svg" alt="Email link" width="100%">
-</picture></a></td><td width="2%"></td><td width="23%"><a href="https://github.com/fanomdev" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td></tr></table>
+
+<table width="100%"><tr><td width="49%"><a href="https://github.com/fanomdev" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-7-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-7-light.svg">
   <img src="profile/cards/link-7-light.svg" alt="GitHub link" width="100%">

@@ -692,10 +692,10 @@ function link(name, url, alt) {
 }
 
 const linkRows = [];
-for (let i = 0; i < config.links.length; i += 4) {
-  linkRows.push(row(config.links.slice(i, i + 4).map((l, j) => ({
+for (let i = 0; i < config.links.length; i += 2) {
+  linkRows.push(row(config.links.slice(i, i + 2).map((l, j) => ({
     html: link(`link-${i + j + 1}`, l.url, `${l.label} link`),
-    width: '23%',
+    width: '49%',
   }))));
 }
 
