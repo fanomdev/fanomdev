@@ -610,8 +610,8 @@ function linkCard(theme, link, index) {
   const w = 300, h = 88, period = 10 + index, waves = 6;
   let body = '';
   body += `<rect x="0" y="0" width="${w}" height="${h}" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>`;
-  body += iconSvg(link.icon, 28, 24, 40, t.text);
-  body += txt(84, 53, link.label, { size: 20, fill: t.text, cls: 'fade' });
+  body += iconSvg(link.icon, 26, 32, 24, t.text);
+  body += txt(66, 54, link.label, { size: 18, fill: t.text, cls: 'fade' });
   return { w, h, period, waves, title: link.label, body, chars: link.label };
 }
 
