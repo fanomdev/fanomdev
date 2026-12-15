@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squares profile — card preview</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 12px; align-items: center;
+    padding: 12px 20px; background: #0d1117; color: #e6edf3; border-bottom: 1px solid #30363d; }
+  .bar h1 { font-size: 14px; margin: 0 auto 0 0; font-weight: 600; }
+  .bar a { color: #58a6ff; text-decoration: none; }
+  main { max-width: 1480px; margin: 0 auto; padding: 24px 20px 80px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+  .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #7d8590;
+    margin: 0 0 14px; }
+  .sheet { width: 100%; max-width: 1280px; margin: 0 auto; }
+  .sheet.light { background: #fff; padding: 16px; border: 1px solid #d0d7de; border-radius: 8px; }
+  .sheet.dark { background: #0d1117; padding: 16px; border: 1px solid #30363d; border-radius: 8px; }
+  .sheet img { display: block; width: 100%; height: auto; margin: 0 0 14px; }
+  .pair { display: flex; gap: 2%; align-items: flex-start; margin-bottom: 14px; }
+  .pair > * { width: 49%; }
+  .pair img { margin: 0; width: 100%; }
+  .links { display: flex; gap: 2%; align-items: flex-start; margin-bottom: 14px; }
+  .links > * { width: 23%; }
+  .links img { margin: 0; width: 100%; }
+  .hint { color: #7d8590; margin: 0 0 24px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Squares profile — cards</h1>
+  <a href="/README.md" target="_blank">README.md</a>
+  <a href="/profile/cards/" target="_blank">raw cards</a>
+</div>
+<main>
+  <p class="hint">Preview at GitHub README width. Every card loops build → hold → clear → build again. Use your OS light/dark setting to check both, or compare the two sheets below.</p>
+  <div class="cols">
+    <section class="col">
+      <h2>Light</h2>
+      <div class="sheet light" id="light"></div>
+    </section>
+    <section class="col">
+      <h2>Dark</h2>
+      <div class="sheet dark" id="dark"></div>
+    </section>
+  </div>
+</main>
+<script>
+const cards = [
+  ['header', 'full'], ['about', 'full'], ['stack', 'full'],
+  ['stats', 'pair'], ['languages', 'pair'],
+  ['streak', 'full'], ['projects-heading', 'full'],
+  ['project-1', 'pair'], ['project-2', 'pair'],
+  ['project-3', 'pair'], ['project-4', 'pair'],
+  ['link-1', 'links'], ['link-2', 'links'], ['link-3', 'links'], ['link-4', 'links'],
+  ['footer', 'full'],
+];
+// Re-group into the layout rows.
+const rows = [
+  [['header', 'full']],
+  [['about', 'full']],
+  [['stack', 'full']],
+  [['stats', 'half'], ['languages', 'half']],
+  [['streak', 'full']],
+  [['projects-heading', 'full']],
+  [['project-1', 'half'], ['project-2', 'half']],
+  [['project-3', 'half'], ['project-4', 'half']],
+  [['link-1', 'link'], ['link-2', 'link'], ['link-3', 'link'], ['link-4', 'link']],
+  [['link-5', 'link'], ['link-6', 'link'], ['link-7', 'link']],
+  [['footer', 'full']],
+];
+function build(theme) {
+  const root = document.getElementById(theme);
+  root.innerHTML = '';
+  for (const row of rows) {
+    const div = document.createElement('div');
+    if (row[0][1] === 'half') div.className = 'pair';
+    else if (row[0][1] === 'link') div.className = 'links';
+    for (const [name, kind] of row) {
+      const img = document.createElement('img');
+      img.src = `/profile/cards/${name}-${theme}.svg`;
+      img.alt = name.replace(/-/g, ' ');
+      div.appendChild(img);
+    }
+    root.appendChild(div);
+  }
+}
+build('light');
+build('dark');
+</script>
+</body>
+</html>

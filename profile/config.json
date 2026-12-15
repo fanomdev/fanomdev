@@ -1,0 +1,65 @@
+{
+  "username": "fanomdev",
+  "name": "fanom",
+  "role": "Full-stack developer building things for the web",
+  "location": "",
+  "about": [
+    { "message": "currently building a Mario Kart 64 port for PC and mobile", "date": "today" },
+    { "message": "crafting smooth interfaces and playful experiences", "date": "this week" },
+    { "message": "turning ideas into clean, meaningful digital experiences", "date": "last month" },
+    { "message": "init: started building things", "date": "2026" }
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Python",
+    "Tailwind CSS",
+    "Git",
+    "GitHub",
+    "Figma"
+  ],
+  "projects": [
+    {
+      "name": "auralis-android",
+      "url": "https://github.com/fanomdev/auralis-android",
+      "description": "A sleek, modern open-source Android music player packed with features.",
+      "language": "Kotlin",
+      "tags": ["Android", "Music", "Open source"]
+    },
+    {
+      "name": "yume-anime-chat",
+      "url": "https://github.com/fanomdev/yume-anime-chat",
+      "description": "Minimal anime character chat on Cloudflare + Gemini with thinking orbs.",
+      "language": "TypeScript",
+      "tags": ["AI", "Cloudflare", "Gemini"]
+    },
+    {
+      "name": "mk64-player",
+      "url": "https://github.com/fanomdev/mk64-player",
+      "description": "Native Mario Kart 64 player for Windows and Android.",
+      "language": "C",
+      "tags": ["Gaming", "Native", "Cross-platform"]
+    },
+    {
+      "name": "sm64-port-cross-platform",
+      "url": "https://github.com/fanomdev/sm64-port-cross-platform",
+      "description": "Cross-platform port of Super Mario 64.",
+      "language": "C",
+      "tags": ["Gaming", "Port", "C"]
+    }
+  ],
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/fanom-r7-0ba76b452/", "icon": "linkedin" },
+    { "label": "X", "url": "https://x.com/fanom_r7", "icon": "x" },
+    { "label": "Instagram", "url": "https://www.instagram.com/fanom_r7/", "icon": "instagram" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@fanom_r7", "icon": "tiktok" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@fanom_r7", "icon": "youtube" },
+    { "label": "Email", "url": "mailto:fanomdev@gmail.com", "icon": "gmail" },
+    { "label": "GitHub", "url": "https://github.com/fanomdev", "icon": "github" }
+  ]
+}
