@@ -683,7 +683,7 @@ function wrapLines(str, font, maxWidth) {
 
 async function mHeader(theme) {
   const t = THEMES[theme];
-  const w = 360, h = 340, period = 13, waves = 12;
+  const w = 360, h = 460, period = 13, waves = 12;
   const grid = await getAvatarGrid();
   let body = '';
   const sq = 7, gap = 1, ax = (w - 40 * (sq + gap)) / 2 + gap, ay = 16;
@@ -695,14 +695,14 @@ async function mHeader(theme) {
   }
   const glyphs = pixels(config.name);
   const cell = 8, cg = 1, cols = glyphs[0].length;
-  const gx = (w - cols * (cell + cg)) / 2, gy = 336;
+  const gx = (w - cols * (cell + cg)) / 2, gy = 350;
   glyphs.forEach((rowVals, r) => rowVals.forEach((on, c) => {
     if (!on) return;
     const g = Math.min(waves - 1, Math.floor((c / cols) * waves));
     body += rect(gx + c * (cell + cg), gy + r * (cell + cg), cell, cell, t.shades[6], `class="wave wave${g}"`);
   }));
   const lines = wrapLines(config.role, 12, w - 40).slice(0, 2);
-  lines.forEach((ln, i) => { body += txt(w / 2, 310 + i * 16, ln, { size: 12, fill: t.text, anchor: 'middle' }); });
+  lines.forEach((ln, i) => { body += txt(w / 2, 436 + i * 16, ln, { size: 12, fill: t.text, anchor: 'middle' }); });
   return { w, h, period, waves, body, chars: `${config.name}${config.role}`, title: `${config.name} header mobile` };
 }
 
