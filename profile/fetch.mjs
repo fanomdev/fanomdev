@@ -20,11 +20,14 @@ const query = `
     user(login: $login) {
       login
       name
+      createdAt
       followers { totalCount }
-      repositories(first: 100, ownerAffiliations: OWNER, orderBy: { field: STARGAZERS, direction: DESC }) {
+      repositories(first: 100, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) {
         totalCount
         nodes {
           name
+          description
+          pushedAt
           stargazerCount
           primaryLanguage { name }
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -115,6 +118,13 @@ try {
     fetchedAt: new Date().toISOString(),
     sample: false,
     username: user.login,
+    createdYear: new Date(user.createdAt).getFullYear(),
+    repos: user.repositories.nodes.map((r) => ({
+      name: r.name,
+      description: r.description,
+      pushedAt: r.pushedAt,
+      language: r.primaryLanguage?.name || null,
+    })),
     stats: {
       commits: user.contributionsCollection.totalCommitContributions,
       prs: user.contributionsCollection.totalPullRequestContributions,

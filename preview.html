@@ -48,6 +48,8 @@
       <div class="sheet dark" id="dark"></div>
     </section>
   </div>
+  <h2 style="margin-top:32px;font-size:13px;letter-spacing:.1em;color:#7d8590">Mobile — 360px window</h2>
+  <div class="sheet dark" id="mobile" style="max-width:360px"></div>
 </main>
 <script>
 const cards = [
@@ -91,8 +93,25 @@ function build(theme) {
     root.appendChild(div);
   }
 }
+function buildMobile() {
+  const root = document.getElementById('mobile');
+  root.innerHTML = '';
+  for (const row of rows) {
+    const div = document.createElement('div');
+    if (row[0][1] === 'half') div.className = 'pair';
+    else if (row[0][1] === 'link') div.className = 'links';
+    for (const [name] of row) {
+      const img = document.createElement('img');
+      img.src = `/profile/cards/${name}-mobile-dark.svg`;
+      img.alt = name.replace(/-/g, ' ');
+      div.appendChild(img);
+    }
+    root.appendChild(div);
+  }
+}
 build('light');
 build('dark');
+buildMobile();
 </script>
 </body>
 </html>

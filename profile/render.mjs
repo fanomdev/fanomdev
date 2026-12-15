@@ -65,9 +65,18 @@ function sampleData() {
     if (days[i].count > 0) currentStreak += 1;
     else break;
   }
+  const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString();
   return {
     sample: true,
     fetchedAt: null,
+    createdYear: 2025,
+    repos: [
+      { name: 'openzt2', description: 'Open-source engine reimplementation of Zoo Tycoon 2', pushedAt: daysAgo(0), language: 'C++' },
+      { name: 'auralis-android', description: 'A sleek, modern open-source Android music player', pushedAt: daysAgo(3), language: 'Kotlin' },
+      { name: 'mk64-player', description: 'Native Mario Kart 64 player for Windows and Android', pushedAt: daysAgo(9), language: 'C' },
+      { name: 'yume-anime-chat', description: 'Anime character chat on Cloudflare + Gemini', pushedAt: daysAgo(20), language: 'TypeScript' },
+      { name: 'sm64-port-cross-platform', description: 'Cross-platform port of Super Mario 64', pushedAt: daysAgo(60), language: 'C' },
+    ],
     stats: { commits: 487, prs: 32, issues: 18, stars: 96, repos: 24, followers: 312 },
     calendar: {
       total: days.reduce((a, d) => a + d.count, 0),
@@ -383,7 +392,31 @@ async function headerCard(theme) {
 /* Card: about                                                         */
 /* ------------------------------------------------------------------ */
 
-function aboutCard(theme) {
+function relativeDate(iso) {
+  if (!iso) return '';
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  if (days <= 0) return 'today';
+  if (days <= 7) return 'this week';
+  if (days <= 14) return 'last week';
+  if (days < 365) return new Date(iso).toLocaleString('en-US', { month: 'short', year: 'numeric' });
+  return String(new Date(iso).getFullYear());
+}
+
+// The about log rewrites itself from the most recently pushed repositories,
+// so the newest commit is always whatever the user is building right now.
+function aboutItems(data, config) {
+  const repos = (data.repos || []).filter((r) => r.name !== config.username).slice(0, 5);
+  if (!repos.length) return config.about;
+  const verbs = ['building', 'working on', 'shipped', 'shipped', 'started'];
+  const items = repos.map((r, i) => ({
+    message: `${verbs[i] || 'building'} ${r.name}${r.description ? `, ${r.description.replace(/[.!]+$/, '')}` : ''}`,
+    date: relativeDate(r.pushedAt),
+  }));
+  items.push({ message: `init: ${config.username}`, date: String(data.createdYear || new Date().getFullYear()) });
+  return items;
+}
+
+function aboutCard(theme, about) {
   const t = THEMES[theme];
   const w = 1280, h = 380, period = 12, waves = 10;
   let body = '';
@@ -395,7 +428,7 @@ function aboutCard(theme) {
   const lx = 56, top = 92;
   body += `<line x1="${lx}" y1="${top}" x2="${lx}" y2="${top + 6 * 52}" stroke="${t.accent}" stroke-width="3" class="draw"/>`;
 
-  config.about.forEach((item, i) => {
+  about.forEach((item, i) => {
     const y = top + i * 52;
     const g = Math.min(waves - 1, i);
     body += `<circle cx="${lx}" cy="${y + 6}" r="7" fill="${t.card}" stroke="${t.accent}" stroke-width="3" class="wave wave${g}"/>`;
@@ -408,7 +441,7 @@ function aboutCard(theme) {
     body += txt(w - 34, y + 11, item.date, { size: 14, fill: t.muted, anchor: 'end', cls: `wave wave${g}` });
   });
   body += sampleLabel(t, w - 34, h - 16);
-  return { w, h, period, waves, lineLen, title: 'About — git log', body, chars: config.about.map((a) => `${shortHash(a.message)}${a.message}${a.date}`).join('') + '(HEAD -> main)' };
+  return { w, h, period, waves, lineLen, title: 'About — git log', body, chars: about.map((a) => `${shortHash(a.message)}${a.message}${a.date}`).join('') + '(HEAD -> main)' };
 }
 
 /* ------------------------------------------------------------------ */
@@ -632,6 +665,232 @@ function footerCard(theme) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Mobile cards — compact variants for narrow windows / phones          */
+/* ------------------------------------------------------------------ */
+
+function wrapLines(str, font, maxWidth) {
+  const per = Math.max(8, Math.floor(maxWidth / (font * 0.62)));
+  const words = String(str).split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if ((line + ' ' + word).trim().length > per && line) { lines.push(line); line = word; }
+    else line = (line ? `${line} ${word}` : word);
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+async function mHeader(theme) {
+  const t = THEMES[theme];
+  const w = 360, h = 340, period = 13, waves = 12;
+  const grid = await getAvatarGrid();
+  let body = '';
+  const sq = 7, gap = 1, ax = (w - 40 * (sq + gap)) / 2 + gap, ay = 16;
+  for (let y = 0; y < 40; y += 1) {
+    for (let x = 0; x < 40; x += 1) {
+      const g = waveIndex(ax + x * (sq + gap), ay, waves, period);
+      body += rect(ax + x * (sq + gap), ay + y * (sq + gap), sq, sq, t.shades[grid[y][x]], `class="wave wave${g}"`);
+    }
+  }
+  const glyphs = pixels(config.name);
+  const cell = 8, cg = 1, cols = glyphs[0].length;
+  const gx = (w - cols * (cell + cg)) / 2, gy = 336;
+  glyphs.forEach((rowVals, r) => rowVals.forEach((on, c) => {
+    if (!on) return;
+    const g = Math.min(waves - 1, Math.floor((c / cols) * waves));
+    body += rect(gx + c * (cell + cg), gy + r * (cell + cg), cell, cell, t.shades[6], `class="wave wave${g}"`);
+  }));
+  const lines = wrapLines(config.role, 12, w - 40).slice(0, 2);
+  lines.forEach((ln, i) => { body += txt(w / 2, 310 + i * 16, ln, { size: 12, fill: t.text, anchor: 'middle' }); });
+  return { w, h, period, waves, body, chars: `${config.name}${config.role}`, title: `${config.name} header mobile` };
+}
+
+function mAbout(theme, about) {
+  const t = THEMES[theme];
+  const w = 360, h = 300, period = 12, waves = 8;
+  let body = rect(20, 22, 8, 8, t.accent);
+  body += txt(36, 30, 'about', { size: 16, fill: t.text });
+  body += txt(96, 30, 'git log', { size: 12, fill: t.muted });
+  const lx = 30;
+  body += `<line x1="${lx}" y1="56" x2="${lx}" y2="${56 + (about.length - 1) * 40}" stroke="${t.accent}" stroke-width="2" class="draw"/>`;
+  about.forEach((item, i) => {
+    const y = 56 + i * 40;
+    const g = Math.min(waves - 1, i);
+    body += `<circle cx="${lx}" cy="${y}" r="4" fill="${t.card}" stroke="${t.accent}" stroke-width="2" class="wave wave${g}"/>`;
+    body += txt(lx + 14, y + 4, shortHash(item.message), { size: 11, fill: t.muted, cls: `wave wave${g}` });
+    const head = i === 0 ? 'HEAD ' : '';
+    body += txt(lx + 76, y + 4, fit(head + item.message, 11, 250), { size: 11, fill: t.text, cls: `wave wave${g}` });
+  });
+  body += sampleLabel(t, w - 16, h - 12);
+  return { w, h, period, waves, body, chars: about.map((a) => `${shortHash(a.message)}${a.message}`).join(''), title: 'About mobile' };
+}
+
+function mStack(theme) {
+  const t = THEMES[theme];
+  const w = 360, h = 305, period = 12, waves = 12;
+  let body = rect(20, 22, 8, 8, t.accent);
+  body += txt(36, 30, 'stack', { size: 16, fill: t.text });
+  body += txt(96, 30, `wc -l ${config.stack.length}`, { size: 11, fill: t.muted });
+  const cols = 4, tw = 78, th = 66, gx = 20, gy = 48, gap = 6;
+  config.stack.slice(0, 12).forEach((name, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const x = gx + c * (tw + gap), y = gy + r * (th + gap);
+    body += `<g class="flip flip${i}">`;
+    body += `<rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="6" fill="${t.card}" stroke="${t.border}"/>`;
+    body += iconSvg(name, x + tw / 2 - 12, y + 8, 24, t.text);
+    body += txt(x + tw / 2, y + th - 8, fit(name, 9, tw - 8), { size: 9, fill: t.text, anchor: 'middle' });
+    body += `</g>`;
+  });
+  body += sampleLabel(t, w - 16, h - 10);
+  return { w, h, period, waves, kind: 'flip', body, chars: config.stack.join(''), title: 'Stack mobile' };
+}
+
+function mStats(theme) {
+  const t = THEMES[theme];
+  const w = 175, h = 280, period = 12, waves = 8;
+  const stats = [
+    ['commits', data.stats.commits], ['PRs', data.stats.prs], ['issues', data.stats.issues],
+    ['stars', data.stats.stars], ['repos', data.stats.repos],
+  ];
+  let body = rect(14, 20, 7, 7, t.accent);
+  body += txt(27, 27, 'stats', { size: 13, fill: t.text });
+  const max = Math.max(...stats.map((s) => s[1]), 1);
+  stats.forEach(([label, value], i) => {
+    const y = 56 + i * 42;
+    const g = Math.min(waves - 1, i);
+    body += txt(14, y, label, { size: 10, fill: t.muted, cls: `wave wave${g}` });
+    body += txt(w - 14, y, String(value), { size: 14, fill: t.text, anchor: 'end', cls: `wave wave${g}` });
+    const bar = Math.max(4, Math.round((Math.log10(value + 1) / Math.log10(max + 1)) * (w - 28)));
+    body += rect(14, y + 6, bar, 6, t.shades[4], `class="wave wave${g}"`);
+  });
+  body += sampleLabel(t, w - 12, h - 10);
+  return { w, h, period, waves, body, chars: stats.map((s) => `${s[0]}${s[1]}`).join(''), title: 'Stats mobile' };
+}
+
+function mLanguages(theme) {
+  const t = THEMES[theme];
+  const w = 175, h = 280, period = 12, waves = 10;
+  let body = rect(14, 20, 7, 7, t.accent);
+  body += txt(27, 27, 'langs', { size: 13, fill: t.text });
+  const cell = 11, gap = 1, gx = (w - 120) / 2, gy = 44;
+  const langs = data.languages.slice(0, 7);
+  const colorFor = (name) => {
+    const key = ICON_MAP[String(name).toLowerCase()];
+    const icon = key ? icons[key] : null;
+    return icon ? `#${icon.hex}` : t.accent;
+  };
+  let idx = 0;
+  for (let c = 0; c < 10; c += 1) {
+    for (let r = 0; r < 10; r += 1) {
+      const pct = r * 10 + c + 1;
+      let owner = null, acc = 0;
+      for (const l of langs) { acc += l.percent; if (pct <= acc) { owner = l; break; } }
+      const g = Math.min(waves - 1, Math.floor((idx / 100) * waves));
+      body += rect(gx + c * (cell + gap), gy + r * (cell + gap), cell, cell, owner ? colorFor(owner.name) : t.grid, `class="wave wave${g}" opacity="${owner ? 1 : 0.4}"`);
+      idx += 1;
+    }
+  }
+  langs.slice(0, 4).forEach((l, i) => {
+    const y = 180 + i * 20;
+    body += rect(14, y - 8, 8, 8, colorFor(l.name));
+    body += txt(28, y, l.name, { size: 10, fill: t.text });
+    body += txt(w - 14, y, `${Math.round(l.percent)}%`, { size: 10, fill: t.muted, anchor: 'end' });
+  });
+  body += sampleLabel(t, w - 12, h - 10);
+  return { w, h, period, waves, body, chars: langs.map((l) => `${l.name}${Math.round(l.percent)}`).join(''), title: 'Languages mobile' };
+}
+
+function mStreak(theme) {
+  const t = THEMES[theme];
+  const w = 360, h = 280, period = 14, waves = 10;
+  let body = rect(20, 22, 8, 8, t.accent);
+  body += txt(36, 30, 'streak', { size: 16, fill: t.text });
+  body += txt(104, 30, '1 year', { size: 12, fill: t.muted });
+  const days = data.calendar.days;
+  const cell = 4, gap = 1, gx = 20, gy = 48;
+  const longestSet = new Set();
+  if (data.calendar.longestStart && data.calendar.longestEnd) {
+    for (const d of days) if (d.date >= data.calendar.longestStart && d.date <= data.calendar.longestEnd && d.count > 0) longestSet.add(d.date);
+  }
+  days.forEach((d, i) => {
+    const wk = Math.floor(i / 7), dw = i % 7;
+    const shade = longestSet.has(d.date) ? 5 : (d.count === 0 ? 0 : Math.min(5, 1 + Math.floor(Math.log2(d.count + 1))));
+    const g = Math.min(waves - 1, Math.floor((i / days.length) * waves));
+    body += rect(gx + wk * (cell + gap), gy + dw * (cell + gap), cell, cell, t.shades[shade], longestSet.has(d.date) ? `class="wave wave${g}"` : 'opacity="0.5"');
+  });
+  const items = [
+    ['total', data.calendar.total],
+    ['current', `${data.calendar.currentStreak}d`],
+    ['longest', `${data.calendar.longestStreak}d`],
+  ];
+  items.forEach(([label, value], i) => {
+    const y = 110 + i * 46;
+    body += rect(20, y - 4, 7, 7, t.accent);
+    body += txt(34, y + 4, label, { size: 11, fill: t.muted });
+    body += txt(34, y + 28, String(value), { size: 18, fill: t.text });
+  });
+  body += sampleLabel(t, w - 16, h - 10);
+  return { w, h, period, waves, body, chars: items.map((i) => `${i[0]}${i[1]}`).join(''), title: 'Streak mobile' };
+}
+
+function mHeading(theme, title, command) {
+  const t = THEMES[theme];
+  const w = 360, h = 56, period = 10, waves = 6;
+  let body = rect(20, 22, 8, 8, t.accent);
+  body += txt(36, 30, title, { size: 16, fill: t.text });
+  body += txt(110, 30, command, { size: 11, fill: t.muted });
+  return { w, h, period, waves, body, chars: `${title}${command}`, title: `${title} mobile` };
+}
+
+function mProject(theme, project) {
+  const t = THEMES[theme];
+  const w = 175, h = 190, period = 11, waves = 6;
+  let body = `<rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>`;
+  body += rect(12, 16, 7, 7, t.accent);
+  body += txt(25, 23, fit(project.name, 12, 138), { size: 12, fill: t.text });
+  wrapLines(project.description, 9, w - 24).slice(0, 2).forEach((ln, i) => {
+    body += txt(12, 48 + i * 13, ln, { size: 9, fill: t.muted });
+  });
+  const lc = ICON_MAP[String(project.language).toLowerCase()];
+  const li = lc ? icons[lc] : null;
+  body += `<circle cx="16" cy="90" r="4" fill="${li ? `#${li.hex}` : t.accent}"/>`;
+  body += txt(26, 94, project.language, { size: 10, fill: t.text });
+  project.tags.slice(0, 2).forEach((tag, i) => {
+    const tw = Math.max(42, tag.length * 6 + 12);
+    const x = 12 + i * (tw + 6);
+    body += `<rect x="${x}" y="116" width="${tw}" height="22" rx="4" fill="${t.grid}"/>`;
+    body += txt(x + tw / 2, 131, fit(tag, 8, tw - 6), { size: 8, fill: t.text, anchor: 'middle' });
+  });
+  body += sampleLabel(t, w - 10, h - 8);
+  return { w, h, period, waves, body, chars: `${project.name}${project.description}${project.language}${project.tags.join('')}`, title: `${project.name} mobile` };
+}
+
+function mLink(theme, link) {
+  const t = THEMES[theme];
+  const w = 175, h = 70, period = 10, waves = 4;
+  let body = `<rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>`;
+  body += iconSvg(link.icon, 12, 23, 24, t.text);
+  body += txt(46, 43, fit(link.label, 14, 118), { size: 14, fill: t.text });
+  return { w, h, period, waves, body, chars: link.label, title: `${link.label} mobile` };
+}
+
+function mFooter(theme) {
+  const t = THEMES[theme];
+  const w = 360, h = 110, period = 12, waves = 16;
+  let body = rect(20, 22, 8, 8, t.accent);
+  body += txt(36, 30, 'git push origin main', { size: 14, fill: t.text });
+  const n = 30, sq = 8, gap = 2;
+  for (let i = 0; i < n; i += 1) {
+    const g = Math.min(waves - 1, Math.floor((i / n) * waves));
+    body += rect(20 + i * (sq + gap), 48, sq, sq, t.shades[4], `class="wave wave${g}"`);
+  }
+  body += txt(w - 20, 96, 'Everything up-to-date', { size: 10, fill: t.muted, anchor: 'end' });
+  body += sampleLabel(t, 20, 96);
+  return { w, h, period, waves, body, chars: 'git push origin mainEverything up-to-date', title: 'Footer mobile' };
+}
+
+/* ------------------------------------------------------------------ */
 /* Render all                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -642,10 +901,12 @@ const registry = {
   header: () => headerCard,
 };
 
+const generatedAbout = aboutItems(data, config);
+
 for (const theme of ['light', 'dark']) {
   const built = [
     ['header', await headerCard(theme)],
-    ['about', aboutCard(theme)],
+    ['about', aboutCard(theme, generatedAbout)],
     ['stack', stackCard(theme)],
     ['stats', statsCard(theme)],
     ['languages', languagesCard(theme)],
@@ -659,6 +920,23 @@ for (const theme of ['light', 'dark']) {
     const svg = await wrap(card, theme);
     await fs.writeFile(path.join(cardsDir, `${name}-${theme}.svg`), svg);
   }
+
+  const mobile = [
+    ['header', await mHeader(theme)],
+    ['about', mAbout(theme, generatedAbout)],
+    ['stack', mStack(theme)],
+    ['stats', mStats(theme)],
+    ['languages', mLanguages(theme)],
+    ['streak', mStreak(theme)],
+    ['projects-heading', mHeading(theme, 'projects', 'ls ~/projects')],
+    ...config.projects.slice(0, 4).map((p, i) => [`project-${i + 1}`, mProject(theme, p, i)]),
+    ...config.links.map((l, i) => [`link-${i + 1}`, mLink(theme, l, i)]),
+    ['footer', mFooter(theme)],
+  ];
+  for (const [name, card] of mobile) {
+    const svg = await wrap(card, theme);
+    await fs.writeFile(path.join(cardsDir, `${name}-mobile-${theme}.svg`), svg);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -668,6 +946,8 @@ for (const theme of ['light', 'dark']) {
 function picture(name, alt, width) {
   const w = typeof width === 'number' ? `${width}` : width;
   return `<picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg">
+  <source media="(max-width: 700px)" srcset="profile/cards/${name}-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
   <img src="profile/cards/${name}-light.svg" alt="${alt}" width="${w}">
