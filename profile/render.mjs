@@ -935,7 +935,8 @@ for (const theme of ['light', 'dark']) {
   ];
   for (const [name, card] of mobile) {
     const svg = await wrap(card, theme);
-    await fs.writeFile(path.join(cardsDir, `${name}-mobile-${theme}.svg`), svg);
+    const file = name === 'header' ? `header-mobile-v2-${theme}.svg` : `${name}-mobile-${theme}.svg`;
+    await fs.writeFile(path.join(cardsDir, file), svg);
   }
 }
 
@@ -945,9 +946,10 @@ for (const theme of ['light', 'dark']) {
 
 function picture(name, alt, width) {
   const w = typeof width === 'number' ? `${width}` : width;
+  const mobileName = name === 'header' ? 'header-mobile-v2' : `${name}-mobile`;
   return `<picture>
-  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg">
-  <source media="(max-width: 700px)" srcset="profile/cards/${name}-mobile-light.svg">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="profile/cards/${mobileName}-dark.svg">
+  <source media="(max-width: 700px)" srcset="profile/cards/${mobileName}-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
   <img src="profile/cards/${name}-light.svg" alt="${alt}" width="${w}">
