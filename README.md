@@ -18,18 +18,15 @@
   <img src="profile/cards/stack-light.svg" alt="Technology stack shown as flipping square tiles" width="100%">
 </picture>
 
-<div style="display:flex;gap:2%;align-items:flex-start">
-  <div style="width:49%"><picture>
+<table width="100%"><tr><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
   <img src="profile/cards/stats-light.svg" alt="GitHub statistics as towers of blocks" width="100%">
-</picture></div>
-  <div style="width:49%"><picture>
+</picture></td><td width="2%"></td><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
   <img src="profile/cards/languages-light.svg" alt="Language breakdown as a 10 by 10 square grid" width="100%">
-</picture></div>
-</div>
+</picture></td></tr></table>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
@@ -43,72 +40,57 @@
   <img src="profile/cards/projects-heading-light.svg" alt="Projects heading" width="100%">
 </picture>
 
-<div style="display:flex;gap:2%;align-items:flex-start">
-  <div style="width:49%"><picture>
+<table width="100%"><tr><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg">
   <img src="profile/cards/project-1-light.svg" alt="auralis-android" width="100%">
-</picture></div>
-  <div style="width:49%"><picture>
+</picture></td><td width="2%"></td><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg">
   <img src="profile/cards/project-2-light.svg" alt="yume-anime-chat" width="100%">
-</picture></div>
-</div>
+</picture></td></tr></table>
 
-<div style="display:flex;gap:2%;align-items:flex-start">
-  <div style="width:49%"><picture>
+<table width="100%"><tr><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg">
   <img src="profile/cards/project-3-light.svg" alt="mk64-player" width="100%">
-</picture></div>
-  <div style="width:49%"><picture>
+</picture></td><td width="2%"></td><td width="49%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg">
   <img src="profile/cards/project-4-light.svg" alt="sm64-port-cross-platform" width="100%">
-</picture></div>
-</div>
+</picture></td></tr></table>
 
-<div style="display:flex;gap:2%;align-items:flex-start;margin-bottom:10px">
-  <div style="width:23%"><a href="https://www.linkedin.com/in/fanom-r7-0ba76b452/" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td width="23%"><a href="https://www.linkedin.com/in/fanom-r7-0ba76b452/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg">
   <img src="profile/cards/link-1-light.svg" alt="LinkedIn link" width="100%">
-</picture></a></div>
-  <div style="width:23%"><a href="https://x.com/fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="23%"><a href="https://x.com/fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg">
   <img src="profile/cards/link-2-light.svg" alt="X link" width="100%">
-</picture></a></div>
-  <div style="width:23%"><a href="https://www.instagram.com/fanom_r7/" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="23%"><a href="https://www.instagram.com/fanom_r7/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg">
   <img src="profile/cards/link-3-light.svg" alt="Instagram link" width="100%">
-</picture></a></div>
-  <div style="width:23%"><a href="https://www.tiktok.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="23%"><a href="https://www.tiktok.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg">
   <img src="profile/cards/link-4-light.svg" alt="TikTok link" width="100%">
-</picture></a></div>
-</div>
+</picture></a></td></tr></table>
 
-<div style="display:flex;gap:2%;align-items:flex-start;margin-bottom:10px">
-  <div style="width:23%"><a href="https://www.youtube.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td width="23%"><a href="https://www.youtube.com/@fanom_r7" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-5-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-5-light.svg">
   <img src="profile/cards/link-5-light.svg" alt="YouTube link" width="100%">
-</picture></a></div>
-  <div style="width:23%"><a href="mailto:fanomdev@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="23%"><a href="mailto:fanomdev@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-6-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-6-light.svg">
   <img src="profile/cards/link-6-light.svg" alt="Email link" width="100%">
-</picture></a></div>
-  <div style="width:23%"><a href="https://github.com/fanomdev" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="2%"></td><td width="23%"><a href="https://github.com/fanomdev" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-7-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-7-light.svg">
   <img src="profile/cards/link-7-light.svg" alt="GitHub link" width="100%">
-</picture></a></div>
-</div>
+</picture></a></td></tr></table>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
